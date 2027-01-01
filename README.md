@@ -1,70 +1,68 @@
-# MapAnim 1.3.8 — Full chủ quyền · Mod by Donyst
+# MapAnim 1.3.8 — Mod by Donyst
 
-Bản mod Android cho **MapAnim 1.3.8** (`mapanim.travelmapanimation.routemap`, versionCode 38) — mở khoá toàn bộ gate Pro phía app, bỏ watermark export, bỏ paywall và thêm branding **Full chủ quyền · Mod by Donyst**.
+Bản mod Android cho **MapAnim 1.3.8** (`mapanim.travelmapanimation.routemap`, versionCode 38) — mở khoá toàn bộ tính năng Pro phía app, bỏ watermark export, bỏ paywall, gỡ PairIP license check.
 
-> Tải bản cài đặt tại **[Releases](https://github.com/donyst/mapanim-mod/releases/latest)**.
+> Tải bản cài đặt tại **[Releases](https://github.com/donyst/mapanim-mod/releases/latest)** — chỉ cần **1 file APK**, cài trực tiếp trên điện thoại.
 
 ![Home](screenshots/home.png)
 
-## Tải & cài trên điện thoại
+## Tải & cài
 
-1. Vào mục **Releases**, tải file **`MapAnim-1.3.8-Mod-by-Donyst.apks`** (~114 MB).
-2. Cài **SAI (Split APKs Installer)** hoặc **MT Manager** trên điện thoại.
-3. **Gỡ bản MapAnim gốc / Play Store trước** — bản mod ký bằng chữ ký khác nên không cài đè lên bản gốc được. Sao lưu project cục bộ trước nếu cần (gỡ app sẽ xoá dữ liệu).
-4. Mở file `.apks` bằng SAI → **Install**. (Nếu SAI không nhận `.apks`, đổi tên thành `.zip`, giải nén ra 4 file APK rồi dùng SAI/MT Manager cài tất cả.)
-5. Mở app: các tính năng Pro đã mở. Nếu cần dữ liệu cũ, dùng chức năng import/backup project của app.
+1. Vào mục **Releases**, tải **`MapAnim-1.3.8-Mod-by-Donyst.apk`** (~108.6 MB).
+2. **Gỡ bản MapAnim gốc / Play Store trước** — bản mod ký bằng chữ ký khác nên không cài đè được bản gốc. Gỡ app sẽ xoá dữ liệu cục bộ, nên backup project trước nếu cần.
+3. Mở file APK vừa tải → cho phép cài từ nguồn không xác định → **Install**.
+4. Mở app. Tắt auto-update của CH Play cho MapAnim để không bị ghi đè.
 
-**Yêu cầu:** Android 8.0+ (minSdk 26), CPU arm64-v8a. Bản mod chỉ có split `arm64_v8a`, `vi`, `xhdpi` (đúng bộ split của bản gốc 1.3.8).
+Bản APK này là **standalone** — đã gộp sẵn split `arm64_v8a`, `vi`, `xhdpi` và native lib, **không cần SAI / MT Manager**.
 
-### Cài bằng ADB (PC)
+**Yêu cầu:** Android 8.0+ (minSdk 26), CPU **arm64-v8a**.
 
-Tải 4 file trong Releases về cùng một thư mục: `base.apk`, `split_config.arm64_v8a.apk`, `split_config.vi.apk`, `split_config.xhdpi.apk`.
+**ADB (nếu muốn):**
 
 ```powershell
 adb uninstall mapanim.travelmapanimation.routemap
-adb install-multiple -r base.apk split_config.arm64_v8a.apk split_config.vi.apk split_config.xhdpi.apk
+adb install -r MapAnim-1.3.8-Mod-by-Donyst.apk
 ```
 
-## Có gì trong bản mod
+## Nội dung mod
 
-| Tính năng | Trạng thái |
+| Mục | Trạng thái |
 |---|---|
 | Map style Pro (Mapbox/MapLibre…) | Mở |
-| Model 3D Pro (xe/phi thuyền/tàu…) | Mở |
+| Model 3D Pro | Mở |
 | Export HD / 1080p+ | Mở |
 | Giới hạn 5 stops | Bỏ |
 | Watermark export (`showLogo`) | Tắt |
 | Paywall / nút Upgrade | Ẩn / bỏ qua |
 | PairIP license check | Đã gỡ |
-| Branding `Full chủ quyền · Mod by Donyst` | Home, About, toast, tên app |
+| Branding `Mod by Donyst` | Tên app, About, toast khi mở app |
 
-Ảnh: [About](screenshots/about.png) · [Toast khi mở app](screenshots/toast.png)
+![About](screenshots/about.png)
+
+![Toast](screenshots/toast.png)
 
 ## Google OAuth — đọc trước khi cài
 
-**Nút “Continue with Google” không hoạt động trong bản mod.** Đây là giới hạn của Google, không phải lỗi patch:
+**Nút “Continue with Google” không hoạt động trong bản mod.** Giới hạn nằm ở Google:
 
-- OAuth client Android của app gắn với **package name + SHA-1 chữ ký gốc (Google Play App Signing)**.
-- Bản mod được ký bằng keystore riêng. Khi bấm Google, GMS trả lỗi:
-  `This android application is not registered to use OAuth2.0, please confirm the package name and SHA-1 certificate fingerprint...`
-  và app nuốt lỗi nên không hiện gì.
-- Trên máy chính chưa root: dùng **Continue with Email** (nếu có mật khẩu / đặt lại mật khẩu) hoặc dùng app ở chế độ guest; toàn bộ tính năng Pro cục bộ vẫn mở. Các tính năng phía server (AI credits, đồng bộ tài khoản) cần đăng nhập hợp lệ.
-- Muốn nút Google chạy thật sự: cần root + LSPosed + module giả chữ ký (ví dụ `XSpoofSignatures`) với cert gốc, hoặc dùng bản gốc cho việc đăng nhập.
+- Android OAuth client của app gắn với **package name + SHA-1 chữ ký gốc (Google Play App Signing)**.
+- Bản mod ký bằng keystore riêng; GMS trả lỗi `This android application is not registered to use OAuth2.0, please confirm the package name and SHA-1 certificate fingerprint...` và app nuốt lỗi này nên bấm vào không thấy gì.
+- Trên máy chưa root: dùng **Continue with Email** (nếu có mật khẩu / đặt lại mật khẩu) hoặc dùng app ở chế độ **guest**; các tính năng Pro cục bộ vẫn mở đầy đủ. Tính năng cần server (AI credits, đồng bộ tài khoản) yêu cầu đăng nhập hợp lệ.
+- Muốn nút Google hoạt động thật sự: cần root + LSPosed + module giả chữ ký (ví dụ `XSpoofSignatures`) với cert gốc, hoặc dùng bản gốc cho việc đăng nhập.
 
 ## Kỹ thuật
 
-- Build lại từ APK gốc 1.3.8 bằng apktool 2.11.0, zipalign + ký bằng keystore riêng (RSA 2048, SHA-256).
-- `base.apk` SHA-256: `0aa97d6f030306afad56449cc296c8b785e1e2ccd2257e8b7a8690f6123eda51`
-- `.apks` SHA-256: `16554ccc39b1d1918aa4f8c7cceef312081034a4a2127d568b99ceca81485e38`
-- Chi tiết patch: [`patches/smali_patch.diff`](patches/smali_patch.diff), [`patches/branding_patch.diff`](patches/branding_patch.diff)
-- Changelog:
-  - Mở khoá Pro qua `dd.k.c()`, `dd.k.f()`, `com.tap.billing.a.g()`.
-  - Gỡ `LicenseClient.checkLicense()` trong `com.pairip.application.Application.attachBaseContext`.
-  - Đổi `app_name`, thêm dòng credit trong About, toast khi mở app.
+- Gốc: MapAnim 1.3.8 (versionCode 38); build lại bằng apktool 2.11.0; APKEditor 1.4.9 gộp split thành standalone; zipalign + ký bằng keystore riêng.
+- `MapAnim-1.3.8-Mod-by-Donyst.apk` SHA-256: `400c708c0a4a10789aad3db9b6841e2a291a2cb173e642b5be860cb47f6e4003` (108,632,816 bytes)
+- `lib/arm64-v8a/libandroidx.graphics.path.so` đã gộp từ split và giữ `extractNativeLibs=false` (page-aligned).
+- Patch chi tiết: [`patches/smali_patch.diff`](patches/smali_patch.diff), [`patches/branding_patch.diff`](patches/branding_patch.diff)
+  - `dd.k.c(Context)` / `dd.k.f(Context)` → luôn `true`
+  - `com.tap.billing.a.g()` → luôn `true`
+  - Gỡ `LicenseClient.checkLicense()` trong `com.pairip.application.Application.attachBaseContext`
+  - Đổi `app_name` → `MapAnim - Mod by Donyst`; About + toast `Mod by Donyst`
 
 ## Lưu ý
 
-- **Tắt auto-update** cho MapAnim trên CH Play để không bị ghi đè bản gốc.
+- Tắt auto-update CH Play cho MapAnim.
 - Google Play Billing/IAP không hoạt động do đổi chữ ký; mục trạng thái gói trong Account có thể trống.
 - Bản mod dành cho mục đích cá nhân, không bán lại. MapAnim là sản phẩm của tác giả gốc.
-- Nếu cài bản gốc lại (cùng package) phải gỡ bản mod trước.
