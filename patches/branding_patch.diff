@@ -1,0 +1,39 @@
+--- orig/res/values/strings.xml
++++ patch/res/values/strings.xml
+@@ -50,7 +50,7 @@
+     <string name="android.credentials.TYPE_PASSWORD_CREDENTIAL">Password</string>
+     <string name="androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL">Passkey</string>
+     <string name="androidx_startup">androidx.startup</string>
+-    <string name="app_name">MapAnim</string>
++    <string name="app_name">MapAnim - Mod by Donyst</string>
+     <string name="appbar_scrolling_view_behavior">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
+     <string name="apply">Apply</string>
+     <string name="apply_all_trips">Apply to all trips</string>
+--- orig/res/layout/activity_about.xml
++++ patch/res/layout/activity_about.xml
+@@ -7,6 +7,7 @@
+         <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+             <TextView android:textSize="@dimen/text_size_h3" android:textStyle="bold" android:textColor="@color/text_primary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/app_name" />
+             <TextView android:textSize="@dimen/text_size_small" android:textColor="@color/text_second" android:id="@id/text_version" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:text="@string/app_name" />
++            <TextView android:textSize="@dimen/text_size_small" android:textColor="@color/color_primary" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="Full chủ quyền · Mod by Donyst" />
+         </LinearLayout>
+     </LinearLayout>
+     <ScrollView android:layout_width="fill_parent" android:layout_height="fill_parent">
+--- orig/smali/com/tap/travelanimator/MainApplication.smali
++++ patch/smali/com/tap/travelanimator/MainApplication.smali
+@@ -104,5 +104,15 @@
+ 
+     sput-object v2, La/a;->c:Lcom/google/android/gms/internal/measurement/e3;
+ 
++    const-string v0, "Full chủ quyền · Mod by Donyst"
++
++    const/4 v1, 0x1
++
++    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
++
+     return-void
+ .end method

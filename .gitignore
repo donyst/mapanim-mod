@@ -1,0 +1,10 @@
+# Release binaries live in GitHub Releases, not in git history
+*.apk
+*.apks
+*.idsig
+*.zip
+*.tar
+*.jks
+*.keystore
+backup/
+dist/

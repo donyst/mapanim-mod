@@ -1,0 +1,148 @@
+--- orig/dd\k.smali
++++ patch/dd\k.smali
+@@ -166,40 +166,13 @@
+ .end method
+ 
+ .method public static c(Landroid/content/Context;)Z
++
+     .locals 1
+ 
+-    const-string v0, "context"
+-
+-    invoke-static {p0, v0}, Lkotlin/jvm/internal/f;->f(Ljava/lang/Object;Ljava/lang/String;)V
+-
+-    invoke-static {p0}, Lcom/tap/billing/a;->f(Landroid/content/Context;)Lcom/tap/billing/a;
+-
+-    move-result-object p0
+-
+-    invoke-virtual {p0}, Lcom/tap/billing/a;->h()Z
+-
+-    move-result p0
+-
+-    if-nez p0, :cond_1
+-
+-    invoke-static {}, Ldd/k;->d()Z
+-
+-    move-result p0
+-
+-    if-eqz p0, :cond_0
+-
+-    goto :goto_0
+-
+-    :cond_0
+-    const/4 p0, 0x0
+-
+-    return p0
+-
+-    :cond_1
+-    :goto_0
+-    const/4 p0, 0x1
+-
+-    return p0
++    const/4 v0, 0x1
++
++    return v0
++
+ .end method
+ 
+ .method public static d()Z
+@@ -306,40 +279,13 @@
+ .end method
+ 
+ .method public static f(Landroid/content/Context;)Z
++
+     .locals 1
+ 
+-    const-string v0, "context"
+-
+-    invoke-static {p0, v0}, Lkotlin/jvm/internal/f;->f(Ljava/lang/Object;Ljava/lang/String;)V
+-
+-    invoke-static {p0}, Lcom/tap/billing/a;->f(Landroid/content/Context;)Lcom/tap/billing/a;
+-
+-    move-result-object p0
+-
+-    invoke-virtual {p0}, Lcom/tap/billing/a;->g()Z
+-
+-    move-result p0
+-
+-    if-nez p0, :cond_1
+-
+-    invoke-static {}, Ldd/k;->d()Z
+-
+-    move-result p0
+-
+-    if-eqz p0, :cond_0
+-
+-    goto :goto_0
+-
+-    :cond_0
+-    const/4 p0, 0x0
+-
+-    return p0
+-
+-    :cond_1
+-    :goto_0
+-    const/4 p0, 0x1
+-
+-    return p0
++    const/4 v0, 0x1
++
++    return v0
++
+ .end method
+ 
+ .method public static g(Ljava/lang/String;ZLge/c;)V
+--- orig/com\tap\billing\a.smali
++++ patch/com\tap\billing\a.smali
+@@ -651,36 +651,13 @@
+ .end method
+ 
+ .method public final g()Z
+-    .locals 2
+-
+-    iget-object v0, p0, Lcom/tap/billing/a;->e:Landroidx/lifecycle/d0;
+-
+-    invoke-virtual {v0}, Landroidx/lifecycle/d0;->d()Ljava/lang/Object;
+-
+-    move-result-object v1
+-
+-    if-eqz v1, :cond_0
+-
+-    invoke-virtual {v0}, Landroidx/lifecycle/d0;->d()Ljava/lang/Object;
+-
+-    move-result-object v0
+-
+-    check-cast v0, Ljava/util/List;
+-
+-    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_0
++
++    .locals 1
+ 
+     const/4 v0, 0x1
+ 
+     return v0
+ 
+-    :cond_0
+-    const/4 v0, 0x0
+-
+-    return v0
+ .end method
+ 
+ .method public final h()Z
+--- orig/com\pairip\application\Application.smali
++++ patch/com\pairip\application\Application.smali
+@@ -16,9 +16,7 @@
+ .method protected attachBaseContext(Landroid/content/Context;)V
+     .locals 0
+ 
+-    invoke-static {p1}, Lcom/pairip/licensecheck/LicenseClient;->checkLicense(Landroid/content/Context;)V
+-
+-    invoke-super {p0, p1}, Lcom/pairip/application/Application;->attachBaseContext(Landroid/content/Context;)V
++    invoke-super {p0, p1}, Lcom/tap/travelanimator/MainApplication;->attachBaseContext(Landroid/content/Context;)V
+ 
+     return-void
+ .end method
