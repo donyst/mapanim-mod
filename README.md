@@ -36,7 +36,7 @@ adb install -r MapAnim-1.3.8-Mod-by-Donyst.apk
 | Paywall / nút Upgrade | Ẩn / bỏ qua |
 | PairIP license check | Đã gỡ |
 | Branding `Mod by Donyst` | Tên app, About, toast khi mở app |
-| Mod Menu nổi | Bật/tắt Pro, watermark, ép 4K, xoá cache, App info |
+| Mod Menu nổi | Bật/tắt Pro, watermark; chọn độ phân giải, FPS, độ mượt (bitrate); xoá cache, App info |
 
 ![About](screenshots/about.png)
 
@@ -54,7 +54,7 @@ adb install -r MapAnim-1.3.8-Mod-by-Donyst.apk
 ## Kỹ thuật
 
 - Gốc: MapAnim 1.3.8 (versionCode 38); build lại bằng apktool 2.11.0; APKEditor 1.4.9 gộp split thành standalone; zipalign + ký bằng keystore riêng.
-- `MapAnim-1.3.8-Mod-by-Donyst.apk` SHA-256: `146cba6c2875c3d4f2198720172b3e9534e33fa1e76d31edb65ce73e31d7f58f` (108624527 bytes)
+- `MapAnim-1.3.8-Mod-by-Donyst.apk` SHA-256: `199ec8d02e2e08c43694045a80d66e31f0f7f7c1fc9059bdcaafff6d8bf43987` (108628623 bytes)
 - `lib/arm64-v8a/libandroidx.graphics.path.so` đã gộp từ split và giữ `extractNativeLibs=false` (page-aligned).
 - Patch chi tiết: [`patches/smali_patch.diff`](patches/smali_patch.diff), [`patches/branding_patch.diff`](patches/branding_patch.diff)
   - `dd.k.c(Context)` / `dd.k.f(Context)` → luôn `true`
@@ -64,7 +64,7 @@ adb install -r MapAnim-1.3.8-Mod-by-Donyst.apk
 
 
 
-## Mod Menu nổi (rev3)
+## Mod Menu nổi (rev4)
 
 ![Mod Menu](screenshots/menu.png)
 
@@ -74,11 +74,21 @@ Bong bóng **MOD** màu cam nằm bên phải màn hình **Home** và **Settings
 |---|---|---|
 | **Pro Unlock** | ON | Bật/tắt toàn bộ gate Pro phía app (map style, model Pro, HD/4K, stop limit, paywall) |
 | **Remove watermark** | ON | Bật/tắt logo/watermark khi export |
-| **Force 4K export** | OFF | Ép mọi export dùng độ phân giải 4K (kể cả khi project chọn 720P/1080P) |
+| **Độ phân giải** | Tự động | Tự động / 720P / 1080P / 2K / 4K — ép độ phân giải khi xuất video |
+| **FPS** | 30 | 30 hoặc 60 fps (đồng bộ cả engine render JS và encoder native) |
+| **Độ mượt (bitrate)** | Chuẩn | Chuẩn 100% / Cao +30% / Tối đa +60% bitrate của encoder H.264 |
 | **Xoá cache** | — | Xoá cache app, toast báo số file đã xoá |
 | **App info** | — | Mở màn hình thông tin ứng dụng của hệ thống |
 
 Thay đổi có hiệu lực ở màn hình kế tiếp. Prefs lưu trong `shared_prefs/donyst_mod.xml`.
+
+### Xuất video & fix tốc độ/thời gian (rev4)
+
+- **Chọn độ phân giải**: `PreviewSetting.getResolution()` trả về override từ Mod Menu (720P / 1080P / 2K / 4K), hoặc giá trị gốc khi chọn Tự động.
+- **FPS động**: `window.exportVideo({... fps: N ...})` lấy `ModPrefs.fps()`; native recorder (`animator/v0`) set `MediaFormat.frame-rate`, `PTS = frameIndex * 1e6 / fps` theo đúng fps đã chọn.
+- **Độ mượt**: bitrate encoder H.264 được nhân theo preset (100% / 130% / 160%) trước khi đưa vào `MediaFormat`.
+- **Fix speed + duration**: trước đây khi kéo speed, app gửi `updateConfig({"playback":{"animation_speed":...}})` — thiếu `durationSec` nên JS reset duration về default, thành ra chỉnh thời gian xong xuất ra vẫn dài như chưa chỉnh. Bản rev4 gửi kèm `durationSec` hiện tại trong cùng `updateConfig`, nên duration được giữ (và clamp theo range hợp lệ) khi đổi speed.
+- Đã kiểm tra runtime: `updateConfig` có đủ `durationSec` + `animation_speed`; encoder nhận đúng `frame-rate=60`, `bitrate=8,000,000` với cấu hình 720P/60fps/160%; override resolution trả đúng 1080P/2K/4K.
 
 ## Fix rev2 (01/2027)
 
