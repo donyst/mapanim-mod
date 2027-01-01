@@ -53,13 +53,19 @@ adb install -r MapAnim-1.3.8-Mod-by-Donyst.apk
 ## Kỹ thuật
 
 - Gốc: MapAnim 1.3.8 (versionCode 38); build lại bằng apktool 2.11.0; APKEditor 1.4.9 gộp split thành standalone; zipalign + ký bằng keystore riêng.
-- `MapAnim-1.3.8-Mod-by-Donyst.apk` SHA-256: `400c708c0a4a10789aad3db9b6841e2a291a2cb173e642b5be860cb47f6e4003` (108,632,816 bytes)
+- `MapAnim-1.3.8-Mod-by-Donyst.apk` SHA-256: `08ba8fcc59dfd3da40e67dc40153770a5706d20ae62343623a524c085b1c9ead` (108,636,757 bytes)
 - `lib/arm64-v8a/libandroidx.graphics.path.so` đã gộp từ split và giữ `extractNativeLibs=false` (page-aligned).
 - Patch chi tiết: [`patches/smali_patch.diff`](patches/smali_patch.diff), [`patches/branding_patch.diff`](patches/branding_patch.diff)
   - `dd.k.c(Context)` / `dd.k.f(Context)` → luôn `true`
   - `com.tap.billing.a.g()` → luôn `true`
   - Gỡ `LicenseClient.checkLicense()` trong `com.pairip.application.Application.attachBaseContext`
   - Đổi `app_name` → `MapAnim - Mod by Donyst`; About + toast `Mod by Donyst`
+
+
+## Fix rev2 (01/2027)
+
+- Sửa lỗi `Resources$NotFoundException: Drawable ... drawable/abc_switch_thumb_material` (StateListDrawable `<item>` thiếu drawable) khi vào **Import Google Maps Timeline** / màn có `SwitchCompat`.
+- Nguyên nhân: bản build cũ decode base tách rời split nên các tham chiếu resource nằm ở `split_config.xhdpi` bị ghi thành `@null` trong XML/styles. Bản rev2 merge base + split gốc trước khi decode lại nên mọi tham chiếu được resolve đúng, rồi mới patch smali/branding.
 
 ## Lưu ý
 
