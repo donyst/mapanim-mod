@@ -36,6 +36,7 @@ adb install -r MapAnim-1.3.8-Mod-by-Donyst.apk
 | Paywall / nút Upgrade | Ẩn / bỏ qua |
 | PairIP license check | Đã gỡ |
 | Branding `Mod by Donyst` | Tên app, About, toast khi mở app |
+| Mod Menu nổi | Bật/tắt Pro, watermark, ép 4K, xoá cache, App info |
 
 ![About](screenshots/about.png)
 
@@ -53,7 +54,7 @@ adb install -r MapAnim-1.3.8-Mod-by-Donyst.apk
 ## Kỹ thuật
 
 - Gốc: MapAnim 1.3.8 (versionCode 38); build lại bằng apktool 2.11.0; APKEditor 1.4.9 gộp split thành standalone; zipalign + ký bằng keystore riêng.
-- `MapAnim-1.3.8-Mod-by-Donyst.apk` SHA-256: `08ba8fcc59dfd3da40e67dc40153770a5706d20ae62343623a524c085b1c9ead` (108,636,757 bytes)
+- `MapAnim-1.3.8-Mod-by-Donyst.apk` SHA-256: `146cba6c2875c3d4f2198720172b3e9534e33fa1e76d31edb65ce73e31d7f58f` (108624527 bytes)
 - `lib/arm64-v8a/libandroidx.graphics.path.so` đã gộp từ split và giữ `extractNativeLibs=false` (page-aligned).
 - Patch chi tiết: [`patches/smali_patch.diff`](patches/smali_patch.diff), [`patches/branding_patch.diff`](patches/branding_patch.diff)
   - `dd.k.c(Context)` / `dd.k.f(Context)` → luôn `true`
@@ -61,6 +62,23 @@ adb install -r MapAnim-1.3.8-Mod-by-Donyst.apk
   - Gỡ `LicenseClient.checkLicense()` trong `com.pairip.application.Application.attachBaseContext`
   - Đổi `app_name` → `MapAnim - Mod by Donyst`; About + toast `Mod by Donyst`
 
+
+
+## Mod Menu nổi (rev3)
+
+![Mod Menu](screenshots/menu.png)
+
+Bong bóng **MOD** màu cam nằm bên phải màn hình **Home** và **Settings** (kéo được, vị trí được lưu lại). Bấm vào để mở:
+
+| Mục | Mặc định | Tác dụng |
+|---|---|---|
+| **Pro Unlock** | ON | Bật/tắt toàn bộ gate Pro phía app (map style, model Pro, HD/4K, stop limit, paywall) |
+| **Remove watermark** | ON | Bật/tắt logo/watermark khi export |
+| **Force 4K export** | OFF | Ép mọi export dùng độ phân giải 4K (kể cả khi project chọn 720P/1080P) |
+| **Xoá cache** | — | Xoá cache app, toast báo số file đã xoá |
+| **App info** | — | Mở màn hình thông tin ứng dụng của hệ thống |
+
+Thay đổi có hiệu lực ở màn hình kế tiếp. Prefs lưu trong `shared_prefs/donyst_mod.xml`.
 
 ## Fix rev2 (01/2027)
 
