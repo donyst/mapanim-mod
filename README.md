@@ -37,6 +37,7 @@ adb install -r MapAnim-1.3.8-Mod-by-Donyst.apk
 | PairIP license check | Đã gỡ |
 | Branding `Mod by Donyst` | Tên app, About, toast khi mở app |
 | Mod Menu nổi | Bật/tắt Pro, watermark; chọn độ phân giải, FPS, độ mượt (bitrate); xoá cache, App info |
+| Dữ liệu địa chỉ Việt Nam | 34 tỉnh/thành, 3.321 xã/phường/đặc khu theo cơ cấu mới (cập nhật 2026) |
 
 ![About](screenshots/about.png)
 
@@ -54,7 +55,7 @@ adb install -r MapAnim-1.3.8-Mod-by-Donyst.apk
 ## Kỹ thuật
 
 - Gốc: MapAnim 1.3.8 (versionCode 38); build lại bằng apktool 2.11.0; APKEditor 1.4.9 gộp split thành standalone; zipalign + ký bằng keystore riêng.
-- `MapAnim-1.3.8-Mod-by-Donyst.apk` SHA-256: `199ec8d02e2e08c43694045a80d66e31f0f7f7c1fc9059bdcaafff6d8bf43987` (108628623 bytes)
+- `MapAnim-1.3.8-Mod-by-Donyst.apk` SHA-256: `9cba67e5c63c4f7b6c76b3599ba81ca94ecba1554dc162ab5415827e351ae7e9` (108612239 bytes)
 - `lib/arm64-v8a/libandroidx.graphics.path.so` đã gộp từ split và giữ `extractNativeLibs=false` (page-aligned).
 - Patch chi tiết: [`patches/smali_patch.diff`](patches/smali_patch.diff), [`patches/branding_patch.diff`](patches/branding_patch.diff)
   - `dd.k.c(Context)` / `dd.k.f(Context)` → luôn `true`
@@ -89,6 +90,17 @@ Thay đổi có hiệu lực ở màn hình kế tiếp. Prefs lưu trong `share
 - **Độ mượt**: bitrate encoder H.264 được nhân theo preset (100% / 130% / 160%) trước khi đưa vào `MediaFormat`.
 - **Fix speed + duration**: trước đây khi kéo speed, app gửi `updateConfig({"playback":{"animation_speed":...}})` — thiếu `durationSec` nên JS reset duration về default, thành ra chỉnh thời gian xong xuất ra vẫn dài như chưa chỉnh. Bản rev4 gửi kèm `durationSec` hiện tại trong cùng `updateConfig`, nên duration được giữ (và clamp theo range hợp lệ) khi đổi speed.
 - Đã kiểm tra runtime: `updateConfig` có đủ `durationSec` + `animation_speed`; encoder nhận đúng `frame-rate=60`, `bitrate=8,000,000` với cấu hình 720P/60fps/160%; override resolution trả đúng 1080P/2K/4K.
+
+## Cập nhật dữ liệu địa chỉ Việt Nam (rev5)
+
+![Địa chỉ mới trong Preview](screenshots/address.png)
+
+- Bản cũ để nguyên 488 dòng Việt Nam trong `cities.csv`, trong đó hàng loạt quận/huyện cũ bị gắn `type=city` (ví dụ `Huyện Lục Ngạn`, `Huyện Sa Pa`, `Hai Bà Trưng`, `Thừa Thiên-Huế`) nên `CityHelp` trả địa chỉ cũ.
+- Rev5 thay toàn bộ bằng **3.321 đơn vị cấp xã mới**: **2.599 Xã**, **709 Phường**, **13 Đặc khu** thuộc 34 tỉnh/thành. Tên đầy đủ có prefix `Xã`/`Phường`/`Đặc khu`; `state_name` là tên tỉnh/thành rút gọn. Dữ liệu pháp lý đến **20/09/2026**, gồm các thay đổi năm 2026 tại Bắc Ninh, Đồng Nai, Quảng Ninh.
+- Toạ độ lấy từ tâm polygon GeoJSON 34 tỉnh + 3.321 wards (nguồn `lamngockhuong/vietnam-3d-map`, MIT); đối chiếu mã xã và tên với `HuyChuong/vietnam-administrative-units` (Địa Chỉ Việt, CC-BY-4.0). Giữ nguyên 153.735 dòng quốc gia khác của file gốc.
+- `assets/cities.zip` chứa `cities.csv` mới **19.703.123 bytes**. Khi app khởi động, `ModMenu` kiểm tra `files/cities.csv` ở bộ nhớ ngoài; nếu khác kích thước bản mới thì xoá để `CityHelp` tự trích xuất lại. Máy đã cài bản mod cũ chỉ cần cài đè APK, không cần xoá dữ liệu thủ công.
+- Đã kiểm tra runtime: `CityHelp` trả `Phường Cửa Nam` (Hà Nội), `Phường Sài Gòn` (TP.HCM), `Phường Thuận Hóa` (Huế), `Xã Lục Ngạn` (Bắc Ninh), `Phường Sa Pa` (Lào Cai), `Phường Ninh Kiều` (Cần Thơ), `Phường Hòa Cường` (Đà Nẵng). Preview hiển thị trực tiếp tên mới (`Phường Yên Phong`, `Phường Tam Sơn`) thay cho tên huyện cũ.
+- Nguồn, giấy phép và ghi công: xem [`DATA_NOTICE.md`](DATA_NOTICE.md).
 
 ## Fix rev2 (01/2027)
 
